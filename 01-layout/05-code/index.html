@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Solo Leveling</title>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;700;900&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
     <style>
         :root {
@@ -52,42 +52,20 @@
         .nav-links a:hover, .nav-links a.active { color: var(--cyan-lt); }
         .nav-links a:hover::after, .nav-links a.active::after { width: 100%; }
 
-        /* ==================== HAMBURGUESA  ==================== */
-        /* Checkbox oculto que controla el menú */
-        #menu-toggle {
-            display: none;
-        }
-
-        /* Botón hamburguesa (label que activa el checkbox) */
+        /* ==================== HAMBURGUESA ==================== */
+        #menu-toggle { display: none; }
         .hamburger {
-            display: none;
-            flex-direction: column;
-            justify-content: space-between;
-            width: 34px;
-            height: 26px;
-            cursor: pointer;
-            z-index: 60;
+            display: none; flex-direction: column; justify-content: space-between;
+            width: 34px; height: 26px; cursor: pointer; z-index: 60;
         }
         .hamburger span {
-            display: block;
-            width: 100%;
-            height: 3px;
-            background: var(--cyan-lt);
-            border-radius: 3px;
-            transition: transform var(--t), opacity var(--t);
+            display: block; width: 100%; height: 3px; background: var(--cyan-lt);
+            border-radius: 3px; transition: transform var(--t), opacity var(--t);
             box-shadow: 0 0 8px rgba(0, 180, 255, 0.5);
         }
-
-        /* Animación a "X" cuando el checkbox está marcado */
-        #menu-toggle:checked ~ .hamburger span:nth-child(1) {
-            transform: translateY(11.5px) rotate(45deg);
-        }
-        #menu-toggle:checked ~ .hamburger span:nth-child(2) {
-            opacity: 0;
-        }
-        #menu-toggle:checked ~ .hamburger span:nth-child(3) {
-            transform: translateY(-11.5px) rotate(-45deg);
-        }
+        #menu-toggle:checked ~ .hamburger span:nth-child(1) { transform: translateY(11.5px) rotate(45deg); }
+        #menu-toggle:checked ~ .hamburger span:nth-child(2) { opacity: 0; }
+        #menu-toggle:checked ~ .hamburger span:nth-child(3) { transform: translateY(-11.5px) rotate(-45deg); }
 
         /* ==================== HERO ==================== */
         .hero {
@@ -177,6 +155,107 @@
             color: var(--cyan-lt); font-size: 0.72rem; font-weight: 700; padding: 0.35rem 0.8rem; border-radius: 6px;
         }
 
+        /* ==================== CARRUSEL DE PERSONAJES ==================== */
+        .carousel-wrapper {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .carousel-track-container {
+            overflow: hidden;
+            flex: 1;
+            border-radius: var(--radius);
+            padding: 1rem 0.5rem;
+        }
+
+        .carousel-track {
+            display: flex;
+            gap: 1.5rem;
+            transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            will-change: transform;
+        }
+
+        .carousel-slide {
+            flex: 0 0 calc((100% - 3rem) / 3);
+            max-width: calc((100% - 3rem) / 3);
+        }
+
+        .carousel-btn {
+            flex-shrink: 0;
+            width: 48px;
+            height: 48px;
+            display: grid;
+            place-items: center;
+            background: rgba(0, 14, 32, 0.85);
+            border: 1px solid var(--cyan-lt);
+            color: var(--cyan-lt);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: transform var(--t), box-shadow var(--t), background var(--t);
+            box-shadow: 0 0 12px rgba(0, 180, 255, 0.35);
+            z-index: 2;
+        }
+
+        .carousel-btn:hover {
+            background: rgba(0, 180, 255, 0.15);
+            transform: scale(1.08);
+            box-shadow: 0 0 22px rgba(0, 180, 255, 0.7);
+        }
+
+        .carousel-btn:disabled {
+            opacity: 0.35;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .carousel-dots {
+            display: flex;
+            justify-content: center;
+            gap: 0.6rem;
+            margin-top: 1.5rem;
+        }
+
+        .carousel-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--slate);
+            border: none;
+            cursor: pointer;
+            transition: background var(--t), transform var(--t), box-shadow var(--t);
+            padding: 0;
+        }
+
+        .carousel-dot:hover {
+            background: var(--cyan-lt);
+            transform: scale(1.2);
+        }
+
+        .carousel-dot.active {
+            background: var(--cyan-lt);
+            box-shadow: 0 0 10px var(--cyan-lt);
+            transform: scale(1.3);
+        }
+
+        .carousel-progress {
+            height: 3px;
+            background: rgba(0, 180, 255, 0.15);
+            border-radius: 3px;
+            margin-top: 1rem;
+            overflow: hidden;
+        }
+
+        .carousel-progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--cyan), var(--cyan-lt));
+            transition: width 0.5s ease;
+            box-shadow: 0 0 8px var(--cyan-lt);
+        }
+
         /* ==================== UBICACIÓN ==================== */
         .map { border-radius: var(--radius); overflow: hidden; border: 1px solid var(--line); background: var(--panel); min-height: 320px; position: relative; }
         .map img { width: 100%; height: 100%; object-fit: cover; }
@@ -190,47 +269,23 @@
         /* ==================== FOOTER ==================== */
         .footer { margin-top: 3rem; padding: 2rem; border-top: 1px solid var(--line); text-align: center; color: var(--muted); font-size: 0.78rem; }
 
-        /* ==================== RESPONSIVE: TABLET (≤ 992px) ==================== */
+        /* ==================== RESPONSIVE ==================== */
         @media (max-width: 992px) {
             .navbar { padding: 1rem 1.5rem; }
-
-            /* Menú lateral oculto por defecto */
             .nav-links {
-                position: fixed;
-                top: 0;
-                right: -100%;
-                width: 70%;
-                max-width: 320px;
-                height: 100vh;
-                flex-direction: column;
-                justify-content: flex-start;
-                gap: 0;
-                padding: 6rem 2rem 2rem;
-                background: rgba(0, 14, 32, 0.97);
-                backdrop-filter: blur(14px);
-                border-left: 1px solid var(--line);
-                transition: right 0.35s ease;
-                z-index: 55;
+                position: fixed; top: 0; right: -100%; width: 70%; max-width: 320px; height: 100vh;
+                flex-direction: column; justify-content: flex-start; gap: 0;
+                padding: 6rem 2rem 2rem; background: rgba(0, 14, 32, 0.97);
+                backdrop-filter: blur(14px); border-left: 1px solid var(--line);
+                transition: right 0.35s ease; z-index: 55;
             }
-
-            /* Cuando el checkbox está marcado → mostrar el menú */
-            #menu-toggle:checked ~ .nav-links {
-                right: 0;
-            }
-
+            #menu-toggle:checked ~ .nav-links { right: 0; }
             .nav-links li { width: 100%; border-bottom: 1px solid var(--line); }
             .nav-links a { padding: 1.1rem 0.5rem; font-size: 0.95rem; width: 100%; }
             .nav-links a::after { display: none; }
-
-            /* Mostrar la hamburguesa solo en móvil/tablet */
             .hamburger { display: flex; }
 
-            .hero {
-                grid-template-columns: 1fr;
-                padding: 4rem 1.5rem;
-                text-align: center;
-                gap: 2rem;
-            }
+            .hero { grid-template-columns: 1fr; padding: 4rem 1.5rem; text-align: center; gap: 2rem; }
             .hero-content h1 { font-size: 3rem; }
             .hero-desc { margin-left: auto; margin-right: auto; }
             .hero-actions { justify-content: center; }
@@ -239,9 +294,10 @@
             .section { padding: 4rem 1.5rem; }
             .cards { grid-template-columns: repeat(2, 1fr); }
             .episodes, .location { grid-template-columns: 1fr; }
+
+            .carousel-slide { flex: 0 0 calc((100% - 1.5rem) / 2); max-width: calc((100% - 1.5rem) / 2); }
         }
 
-        /* ==================== RESPONSIVE: CELULAR (≤ 600px) ==================== */
         @media (max-width: 600px) {
             .navbar { padding: 0.9rem 1rem; }
             .brand-diamond { width: 38px; height: 38px; }
@@ -259,11 +315,14 @@
             .section-head h2 { font-size: 1.6rem; letter-spacing: 2px; }
 
             .cards { grid-template-columns: 1fr; }
-
             .card-media, .episode-media { min-height: 220px; }
             .card-media img, .episode-media img { height: 220px; }
 
             .nav-links { width: 85%; }
+
+            .carousel-slide { flex: 0 0 100%; max-width: 100%; }
+            .carousel-btn { width: 40px; height: 40px; }
+            .carousel-track-container { padding: 0.5rem 0; }
         }
     </style>
 </head>
@@ -278,17 +337,14 @@
             </span>
         </a>
 
-        <!-- Checkbox oculto que controla el menú -->
         <input type="checkbox" id="menu-toggle">
 
-        <!-- Botón hamburguesa (label enlazado al checkbox) -->
         <label for="menu-toggle" class="hamburger" aria-label="Abrir menú">
             <span></span>
             <span></span>
             <span></span>
         </label>
 
-        <!-- Menú de navegación -->
         <ul class="nav-links">
             <li><a href="#hero" class="active"><i class="fa-solid fa-house"></i><span>Inicio</span></a></li>
             <li><a href="#characters"><i class="fa-solid fa-user"></i><span>Perfil</span></a></li>
@@ -318,53 +374,98 @@
         </figure>
     </header>
 
-    <!-- ==================== PERSONAJES ==================== -->
+    <!-- ==================== PERSONAJES (CARRUSEL) ==================== -->
     <section class="section" id="characters">
         <header class="section-head">
-            <span class="section-tag">01-Main Characters </span>
+            <span class="section-tag">01 — MAIN CHARACTERS</span>
             <h2>Personajes</h2>
         </header>
-        <div class="grid cards">
-            <article class="card">
-                <div class="card-media">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSK5Sfp_bHfg9ezpjfEZfWZbv-EJf49XoDaoTTK2IcqiA&s=10" alt="Sung Jin-woo">
-                    <span class="badge">S</span>
+
+        <div class="carousel-wrapper">
+            <button class="carousel-btn" id="carouselPrev" aria-label="Personaje anterior">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+
+            <div class="carousel-track-container">
+                <div class="carousel-track" id="carouselTrack">
+
+                    <article class="card carousel-slide">
+                        <div class="card-media">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSK5Sfp_bHfg9ezpjfEZfWZbv-EJf49XoDaoTTK2IcqiA&s=10" alt="Sung Jin-woo">
+                            <span class="badge">S</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>Sung Jin-woo</h3>
+                            <p>Cazador de Rango S</p>
+                        </div>
+                    </article>
+
+                    <article class="card carousel-slide">
+                        <div class="card-media">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQminJPnwrNj4Ub9BEmAFzdqStgJbPZwZdMqjPrlWNu1w&s=10" alt="Cha Hae-in">
+                            <span class="badge">S</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>Cha Hae-in</h3>
+                            <p>Cazadora de Rango S</p>
+                        </div>
+                    </article>
+
+                    <article class="card carousel-slide">
+                        <div class="card-media">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRt5mhRqusbtwDYKAiv-Q4_9gkyFdBf52hTP_sf3Xionw&s=10" alt="Yoo Jin-ho">
+                            <span class="badge">D</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>Yoo Jin-ho</h3>
+                            <p>Cazador de Rango D</p>
+                        </div>
+                    </article>
+
+                    <article class="card carousel-slide">
+                        <div class="card-media">
+                            <img src="https://static.wikia.nocookie.net/solo-leveling/images/c/c3/Gunhee1.jpg/revision/latest?cb=20210310223812" alt="Go Gunhee" referrerpolicy="no-referrer">
+                            <span class="badge">A</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>Go Gunhee</h3>
+                            <p>Presidente de la Asociación</p>
+                        </div>
+                    </article>
+
+                    <article class="card carousel-slide">
+                        <div class="card-media">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTT961dsCWpcd5olsDq8rnRyozD3yfXo_MXdIiMXDsTyA&s=10" alt="Sung Jin-ah" referrerpolicy="no-referrer">
+                        </div>
+                        <div class="card-body">
+                            <h3>Sung Jin-ah</h3>
+                            <p>Peleador rango S</p>
+                        </div>
+                    </article>
+
+                    <article class="card carousel-slide">
+                        <div class="card-media">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQYV4DaoqPSB0qWil--ZqbH1HKT7nRnfYqQEE3NplQl2A&s=10" alt="Thomas Andre" referrerpolicy="no-referrer">
+                            <span class="badge">S</span>
+                        </div>
+                        <div class="card-body">
+                            <h3>Lee hu-jee</h3>
+                            <p>Cazador de Rango S (EE.UU.)</p>
+                        </div>
+                    </article>
+
                 </div>
-                <div class="card-body">
-                    <h3>Sung Jin-woo</h3>
-                    <p>Cazador de Rango S</p>
-                </div>
-            </article>
-            <article class="card">
-                <div class="card-media">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQminJPnwrNj4Ub9BEmAFzdqStgJbPZwZdMqjPrlWNu1w&s=10" alt="Cha Hae-in">
-                    <span class="badge">S</span>
-                </div>
-                <div class="card-body">
-                    <h3>Cha Hae-in</h3>
-                    <p>Cazadora de Rango S</p>
-                </div>
-            </article>
-            <article class="card">
-                <div class="card-media">
-                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRt5mhRqusbtwDYKAiv-Q4_9gkyFdBf52hTP_sf3Xionw&s=10" alt="Yoo Jin-ho">
-                    <span class="badge">D</span>
-                </div>
-                <div class="card-body">
-                    <h3>Yoo Jin-ho</h3>
-                    <p>Cazador de Rango D</p>
-                </div>
-            </article>
-            <article class="card">
-                <div class="card-media">
-                    <img src="https://static.wikia.nocookie.net/solo-leveling/images/c/c3/Gunhee1.jpg/revision/latest?cb=20210310223812" alt="Go Gunhee">
-                    <span class="badge">A</span>
-                </div>
-                <div class="card-body">
-                    <h3>Go Gunhee</h3>
-                    <p>Presidente de la Asociación</p>
-                </div>
-            </article>
+            </div>
+
+            <button class="carousel-btn" id="carouselNext" aria-label="Personaje siguiente">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+        </div>
+
+        <div class="carousel-dots" id="carouselDots"></div>
+
+        <div class="carousel-progress">
+            <div class="carousel-progress-bar" id="carouselProgress"></div>
         </div>
     </section>
 
@@ -420,6 +521,130 @@
     <footer class="footer">
         <p>Solo Leveling</p>
     </footer>
+
+    <!-- ==================== SCRIPT DEL CARRUSEL ==================== -->
+    <script>
+        (function () {
+            const track = document.getElementById('carouselTrack');
+            const slides = track.querySelectorAll('.carousel-slide');
+            const prevBtn = document.getElementById('carouselPrev');
+            const nextBtn = document.getElementById('carouselNext');
+            const dotsContainer = document.getElementById('carouselDots');
+            const progressBar = document.getElementById('carouselProgress');
+
+            let currentIndex = 0;
+            let autoPlayInterval = null;
+
+            function getVisibleSlides() {
+                if (window.innerWidth <= 600) return 1;
+                if (window.innerWidth <= 992) return 2;
+                return 3;
+            }
+
+            function getMaxIndex() {
+                return slides.length - getVisibleSlides();
+            }
+
+            function updateCarousel() {
+                const gap = 24;
+                const slideWidth = slides[0].getBoundingClientRect().width;
+                const offset = -(slideWidth + gap) * currentIndex;
+
+                track.style.transform = `translateX(${offset}px)`;
+
+                prevBtn.disabled = currentIndex <= 0;
+                nextBtn.disabled = currentIndex >= getMaxIndex();
+
+                renderDots();
+
+                const total = getMaxIndex();
+                const progress = total === 0 ? 100 : ((currentIndex + 1) / (total + 1)) * 100;
+                progressBar.style.width = `${progress}%`;
+            }
+
+            function renderDots() {
+                dotsContainer.innerHTML = '';
+                const total = getMaxIndex() + 1;
+                for (let i = 0; i < total; i++) {
+                    const dot = document.createElement('button');
+                    dot.classList.add('carousel-dot');
+                    if (i === currentIndex) dot.classList.add('active');
+                    dot.setAttribute('aria-label', `Ir al personaje ${i + 1}`);
+                    dot.addEventListener('click', () => {
+                        currentIndex = i;
+                        updateCarousel();
+                        restartAutoPlay();
+                    });
+                    dotsContainer.appendChild(dot);
+                }
+            }
+
+            function nextSlide() {
+                if (currentIndex < getMaxIndex()) {
+                    currentIndex++;
+                } else {
+                    currentIndex = 0;
+                }
+                updateCarousel();
+            }
+
+            function prevSlide() {
+                if (currentIndex > 0) {
+                    currentIndex--;
+                } else {
+                    currentIndex = getMaxIndex();
+                }
+                updateCarousel();
+            }
+
+            function startAutoPlay() {
+                autoPlayInterval = setInterval(nextSlide, 5000);
+            }
+
+            function stopAutoPlay() {
+                clearInterval(autoPlayInterval);
+            }
+
+            function restartAutoPlay() {
+                stopAutoPlay();
+                startAutoPlay();
+            }
+
+            nextBtn.addEventListener('click', () => {
+                nextSlide();
+                restartAutoPlay();
+            });
+
+            prevBtn.addEventListener('click', () => {
+                prevSlide();
+                restartAutoPlay();
+            });
+
+            const wrapper = document.querySelector('.carousel-wrapper');
+            wrapper.addEventListener('mouseenter', stopAutoPlay);
+            wrapper.addEventListener('mouseleave', startAutoPlay);
+
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowLeft') prevSlide();
+                if (e.key === 'ArrowRight') nextSlide();
+            });
+
+            let resizeTimer;
+            window.addEventListener('resize', () => {
+                clearTimeout(resizeTimer);
+                resizeTimer = setTimeout(() => {
+                    const max = getMaxIndex();
+                    if (currentIndex > max) currentIndex = max;
+                    updateCarousel();
+                }, 150);
+            });
+
+            window.addEventListener('load', () => {
+                updateCarousel();
+                startAutoPlay();
+            });
+        })();
+    </script>
 
 </body>
 </html>
