@@ -2,7 +2,6 @@
 <html lang="es">
 <head>
     <meta charset="UTF-8">
-    <!-- Bloquea el zoom accidental al tocar rápido las cartas en celular -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -22,17 +21,13 @@
             
             <div class="stats-bar">
                 <div class="stat-pill">
-                    <span>⏱</span>
-                    <span id="timer">0 Seconds</span>
-                </div>
-                <div class="stat-pill">
                     <span>🔄</span>
                     <span id="moves">0 Moves</span>
                 </div>
             </div>
         </header>
 
-        <!-- Tablero de 12 cartas (3x4) -->
+        <!-- Tablero de 12 cartas -->
         <main class="memory-board" id="board">
             <!-- Las cartas se generan automáticamente desde js/app.js -->
         </main>
@@ -51,7 +46,6 @@
             <h2>¡Orden de las Sobras Completa!</h2>
             <p>Encontraste todos los pares de Hawk.</p>
             <div class="final-stats">
-                <p>Tiempo: <strong id="final-time">0s</strong></p>
                 <p>Movimientos: <strong id="final-moves">0</strong></p>
             </div>
             <button id="play-again-btn" class="btn-restart">Jugar de nuevo</button>

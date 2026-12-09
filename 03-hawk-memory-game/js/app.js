@@ -1,4 +1,4 @@
-    $(document).ready(function () {
+$(document).ready(function () {
     // Imágenes de los 6 pares de Hawk
     const pigImages = [
         'img/imagen1.jpeg',
@@ -13,9 +13,6 @@
     let flippedCards = [];
     let matchedPairs = 0;
     let moves = 0;
-    let seconds = 0;
-    let timerInterval = null;
-    let gameStarted = false;
     let lockBoard = false;
 
     // Barajar aleatoriamente (Fisher-Yates)
@@ -29,33 +26,13 @@
         return array;
     }
 
-    // Iniciar reloj
-    function startTimer() {
-        if (gameStarted) return;
-        gameStarted = true;
-        timerInterval = setInterval(function () {
-            seconds++;
-            $('#timer').text(`${seconds} Seconds`);
-        }, 1000);
-    }
-
-    // Detener reloj
-    function stopTimer() {
-        clearInterval(timerInterval);
-        timerInterval = null;
-    }
-
     // Crear tablero
     function initGame() {
-        stopTimer();
         flippedCards = [];
         matchedPairs = 0;
         moves = 0;
-        seconds = 0;
-        gameStarted = false;
         lockBoard = false;
 
-        $('#timer').text('0 Seconds');
         $('#moves').text('0 Moves');
         $('#win-modal').addClass('hidden');
 
@@ -88,8 +65,6 @@
             return;
         }
 
-        startTimer();
-
         $clickedCard.addClass('flipped');
         flippedCards.push($clickedCard);
 
@@ -114,9 +89,7 @@
             lockBoard = false;
 
             if (matchedPairs === pigImages.length) {
-                stopTimer();
                 setTimeout(() => {
-                    $('#final-time').text(`${seconds} Seconds`);
                     $('#final-moves').text(`${moves} Moves`);
                     $('#win-modal').removeClass('hidden');
                 }, 500);
